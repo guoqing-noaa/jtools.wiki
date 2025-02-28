@@ -26,3 +26,50 @@ uv288=msonet_winds_288             : 56 filters
 atms_npp=atms_npp                  : 32 filters
 
 ```
+
+## 3. jbreak 
+Break a super YAML file into small parts. Each observer is a subdirectory with each obs filter as a separate file.
+```
+jbreak samples/rdasapp_ens3dvar.yaml
+```
+You can view small parts in the `break_yaml` directory and put them online.    
+Here is an online example:   
+https://github.com/guoqing-noaa/myrrfsyamls/tree/main/rdasapp_ens3dvar
+
+
+## 4. jpack
+Pack the break yaml parts into a JEDI YAML file. This will enable one to modify small parts and then pack them into a JEDI YAML file.
+```
+jpack break_yaml > tmp.yaml
+```
+You can compare it to the original yaml files saved under `break_yaml/_save_/org.yaml`
+```
+vimdiff tmp.yaml break_yaml/_save_/org.yaml
+```
+There is an anchor/alias difference which does not affect the YAML content or functionality.
+
+## 5. juseobs
+Only use the specified observers.
+```
+juseobs tmp.yaml t188 > t188.yaml
+juseobs tmp.yaml t188,t133 > t.yaml
+```
+Check the results:
+```
+vimdiff t188.yaml tmp.yaml
+vimdiff t.yaml tmp.yaml
+```
+
+## 6. jremoveobs
+Remove the specified observers
+```
+jremoveobs tmp.yaml t188 > no_t188.yaml
+jremoveobs tmp.yaml t188,t133 > no_t.yaml
+```
+Check the results using `vimdiff` as in step 5.
+
+## 7. ycheck
+Check whether a YAML file is error-free in terms of grammar format
+```
+misc/ycheck tmp.yaml
+```
