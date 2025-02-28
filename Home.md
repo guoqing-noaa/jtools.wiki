@@ -27,7 +27,7 @@ atms_npp=atms_npp                  : 32 filters
 
 ```
 
-## 3. jbreak 
+## 3. `jbreak`   
 Break a super YAML file into small parts. Each observer is a subdirectory with each obs filter as a separate file.
 ```
 jbreak samples/rdasapp_ens3dvar.yaml
@@ -37,7 +37,7 @@ Here is an online example:
 https://github.com/guoqing-noaa/myrrfsyamls/tree/main/rdasapp_ens3dvar
 
 
-## 4. jpack
+## 4. `jpack`
 Pack the break yaml parts into a JEDI YAML file. This will enable one to modify small parts and then pack them into a JEDI YAML file.
 ```
 jpack break_yaml > tmp.yaml
@@ -48,7 +48,7 @@ vimdiff tmp.yaml break_yaml/_save_/org.yaml
 ```
 There is an anchor/alias difference which does not affect the YAML content or functionality.
 
-## 5. juseobs
+## 5. `juseobs`
 Only use the specified observers.
 ```
 juseobs tmp.yaml t188 > t188.yaml
@@ -60,7 +60,7 @@ vimdiff t188.yaml tmp.yaml
 vimdiff t.yaml tmp.yaml
 ```
 
-## 6. jremoveobs
+## 6. `jremoveobs`
 Remove the specified observers
 ```
 jremoveobs tmp.yaml t188 > no_t188.yaml
@@ -68,7 +68,7 @@ jremoveobs tmp.yaml t188,t133 > no_t.yaml
 ```
 Check the results using `vimdiff` as in step 5.
 
-## 7. jcopyobs
+## 7. `jcopyobs`
 jcopyobs <yaml_file1> <obs_list> <yaml_file2>  
 copy the observers from file1 to file2
 ```
@@ -80,7 +80,7 @@ vimdiff more.yaml t188.yaml
 vimdiff more.yaml tmp.yaml
 ```
 
-## 8. ycheck
+## 8. `ycheck`
 Check whether a YAML file is error-free in terms of grammar format
 ```
 misc/ycheck tmp.yaml
