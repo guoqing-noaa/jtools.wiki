@@ -68,7 +68,19 @@ jremoveobs tmp.yaml t188,t133 > no_t.yaml
 ```
 Check the results using `vimdiff` as in step 5.
 
-## 7. ycheck
+## 7. jcopyobs
+jcopyobs <yaml_file1> <obs_list> <yaml_file2>  
+copy the observers from file1 to file2
+```
+jcopyobs uv233,t133 tmp.yaml t188.yaml > more.yaml 
+```
+Compare more.yaml with t188.yaml or tmp.yaml:
+```
+vimdiff more.yaml t188.yaml
+vimdiff more.yaml tmp.yaml
+```
+
+## 8. ycheck
 Check whether a YAML file is error-free in terms of grammar format
 ```
 misc/ycheck tmp.yaml
