@@ -85,3 +85,14 @@ Check whether a YAML file is error-free in terms of grammar format
 ```
 misc/ycheck tmp.yaml
 ```
+
+## 9. `yaml_cat_together.py`
+Cat the header and lots of individual observers into a super YAML file for JEDIVAR or GETKF. 
+```
+cd ${HOMErdasapp}/rrfs-test/validated_yamls/templates
+git clone https://github.com/guoqing-noaa/jtools
+jtools/misc/yaml_cat_together.py # show help information
+jtools/misc/yaml_cat_together.py all # use all available observers
+jtools/misc/yaml_cat_together.py t133,t187 # use only t133 and t187 observers
+jtools/misc/yaml_cat_together.py ? # query available observers
+```
